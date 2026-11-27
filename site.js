@@ -84,3 +84,21 @@
   });
   addEventListener('load', fit); addEventListener('resize', fit); document.fonts && document.fonts.ready.then(fit);
 })();
+
+/* 2. 募集要項のタブ（v5 寺嶋さん 11/27）：押すと下の表だけ切り替える（スクロールしない）。
+ *    「この職種でエントリー」は、いま開いている職種をエントリーの応募職種で選んだ状態にしてから移る（移るのは swipe.js） */
+(() => {
+  const tabs = document.querySelector('.jobtabs');
+  if (!tabs) return;
+  const btns = [...tabs.querySelectorAll('.jobtabs__btn')];
+  let now = '1';
+  btns.forEach((b) => b.addEventListener('click', () => {
+    now = b.dataset.job;
+    btns.forEach((x) => { x.classList.toggle('is-on', x === b); x.setAttribute('aria-selected', String(x === b)); });
+    document.querySelectorAll('.req__job').forEach((j) => { j.hidden = j.dataset.job !== now; });
+  }));
+  document.querySelectorAll('[data-job-entry]').forEach((a) => a.addEventListener('click', () => {
+    const r = document.querySelector(`.jobpick__in[data-job="${now}"]`);
+    if (r) r.checked = true;
+  }));
+})();

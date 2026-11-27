@@ -115,7 +115,6 @@
 .sec-h::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--color-orange); box-shadow: 0 9px 0 -3px var(--color-line), 0 15px 0 -3px var(--color-line); }
 .sec-h__t { font-family: var(--font-head); font-weight: 700; font-size: 1.3em; line-height: var(--lh-head); padding-bottom: var(--sp-1); border-bottom: 1px solid var(--color-ink); }
 .co { background: var(--color-pale); padding-inline: var(--box-px-l); border-radius: var(--radius-card); border-top: 0; }
-.req dd .sub { display: block; padding-left: 1.1em; }
 
 .entry-chara { position: relative; justify-self: center; height: min(20dvh, 150px); aspect-ratio: 356 / 720; }
 .entry-chara img { position: absolute; bottom: 0; left: 50%; height: 100%; width: auto; translate: -50% 0; }
@@ -278,3 +277,17 @@
   #p2 { --sp-1: 0.2em; }   
   .co-scene { min-height: 10dvh; }
 }
+
+.jobtabs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5em; margin-bottom: var(--sp-1); }
+.jobtabs__btn { min-height: 3.6em; padding: 0.5em 0.4em; font: inherit; font-weight: 700; line-height: var(--lh-head); letter-spacing: 0.06em; color: var(--color-main); background: var(--color-base); border: 2px solid var(--color-main); border-radius: var(--radius-card); cursor: pointer; word-break: keep-all; }
+.jobtabs__btn.is-on { color: var(--color-on-dark); background: var(--color-main); }
+.req__job[hidden] { display: none; }
+.req dd .req__gap { display: block; height: 0.3em; }
+.req__entry { display: flex; align-items: center; justify-content: center; gap: 0.5em; width: 100%; margin-top: var(--sp-p); text-decoration: none; word-break: keep-all; }
+.field--job { margin: 0; padding: 0; border: 0; min-width: 0; gap: 0.5em; }
+.field--job .field__label { padding: 0; margin-bottom: 0.1em; }
+.jobpick { display: flex; align-items: center; gap: 0.8em; padding: 0.8em 1em; background: var(--color-base); border: 2px solid var(--color-line); border-radius: var(--radius-card); cursor: pointer; }
+.jobpick:has(:checked) { border-color: var(--color-main); }
+.jobpick__in { flex: none; width: 1.25em; height: 1.25em; margin: 0; accent-color: var(--color-main); }
+.jobpick__t { display: grid; gap: 0.15em; font-weight: 700; line-height: var(--lh-head); }
+.jobpick__s { font-weight: 400; font-size: var(--fs-min); }
