@@ -102,3 +102,22 @@
     if (r) r.checked = true;
   }));
 })();
+
+/* 3. 1枚目の動画はローディング（.intro）が消え始めてから頭から流す（りょうさん 11/30「ローディングが邪魔」）
+ *    ローディングが出ない設定（動きを減らす）・イベントが来ないときも、3.4 秒で必ず流す */
+(() => {
+  const v = document.querySelector('.hero__video');
+  if (!v) return;
+  const intro = document.querySelector('.intro');
+  let started = false;
+  const start = () => {
+    if (started) return;
+    started = true;
+    try { v.currentTime = 0; } catch (e) { /* 読み込み前は 0 のまま */ }
+    const p = v.play();
+    if (p && p.catch) p.catch(() => {});
+  };
+  if (!intro || getComputedStyle(intro).display === 'none') { start(); return; }
+  intro.addEventListener('animationstart', (e) => { if (e.animationName === 'intro-out') start(); });
+  setTimeout(start, 3400);
+})();
